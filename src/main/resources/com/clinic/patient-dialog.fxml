@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.clinic.controller.PatientDialogController"
+      spacing="14" style="-fx-padding: 20; -fx-background-color: white;"
+      minWidth="400" minHeight="450">
+
+    <Label text="Date Pacient" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    <Separator/>
+
+    <GridPane hgap="12" vgap="10">
+        <Label text="Prenume: *" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="tfFirstName" promptText="Prenume" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="220"/>
+
+        <Label text="Nume: *" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="tfLastName" promptText="Nume de familie" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Data nașterii:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dpBirthDate" GridPane.rowIndex="2" GridPane.columnIndex="1" maxWidth="Infinity"/>
+
+        <Label text="CNP:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfCnp" promptText="13 cifre" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Telefon:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfPhone" promptText="07XXXXXXXX" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Email:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfEmail" promptText="email@exemplu.com" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Grupă sanguină:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbBloodType" GridPane.rowIndex="6" GridPane.columnIndex="1" maxWidth="Infinity"/>
+
+        <Label text="Adresă:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <TextArea fx:id="taAddress" promptText="Adresă completă" GridPane.rowIndex="7" GridPane.columnIndex="1"
+                  prefRowCount="2" prefWidth="220"/>
+    </GridPane>
+
+    <Separator/>
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Salvează" onAction="#onSave"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20; -fx-background-radius: 5; -fx-cursor: hand;"/>
+        <Button text="Anulează" onAction="#onCancel"
+                style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-padding: 8 20; -fx-background-radius: 5; -fx-cursor: hand;"/>
+    </HBox>
+</VBox>

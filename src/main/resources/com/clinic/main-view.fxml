@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.clinic.controller.MainController"
+            prefWidth="1100" prefHeight="700"
+            style="-fx-background-color: #f0f2f5;">
+
+    <!-- Top Header -->
+    <top>
+        <HBox style="-fx-background-color: #2c3e50; -fx-padding: 12 20; -fx-alignment: CENTER_LEFT; -fx-spacing: 10;">
+            <Label text="Clinică – Registru Pacienți"
+                   style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <!-- Left Sidebar -->
+    <left>
+        <VBox spacing="4" style="-fx-background-color: #34495e; -fx-padding: 16 8;">
+            <Button fx:id="btnPatients" text="Pacienți"
+                    onAction="#showPatients" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-font-size: 13px; -fx-padding: 10 16; -fx-alignment: CENTER_LEFT; -fx-cursor: hand; -fx-background-radius: 6;">
+                <VBox.margin><Insets bottom="2"/></VBox.margin>
+            </Button>
+            <Button fx:id="btnDoctors" text="Medici"
+                    onAction="#showDoctors" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-font-size: 13px; -fx-padding: 10 16; -fx-alignment: CENTER_LEFT; -fx-cursor: hand; -fx-background-radius: 6;">
+                <VBox.margin><Insets bottom="2"/></VBox.margin>
+            </Button>
+            <Button fx:id="btnAppointments" text="Programări"
+                    onAction="#showAppointments" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-font-size: 13px; -fx-padding: 10 16; -fx-alignment: CENTER_LEFT; -fx-cursor: hand; -fx-background-radius: 6;">
+                <VBox.margin><Insets bottom="2"/></VBox.margin>
+            </Button>
+            <Button fx:id="btnMedicalRecords" text="Fișe Medicale"
+                    onAction="#showMedicalRecords" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-font-size: 13px; -fx-padding: 10 16; -fx-alignment: CENTER_LEFT; -fx-cursor: hand; -fx-background-radius: 6;">
+                <VBox.margin><Insets bottom="2"/></VBox.margin>
+            </Button>
+            <Separator style="-fx-padding: 4 0;"/>
+            <Button fx:id="btnStatistics" text="Statistici"
+                    onAction="#showStatistics" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-font-size: 13px; -fx-padding: 10 16; -fx-alignment: CENTER_LEFT; -fx-cursor: hand; -fx-background-radius: 6;">
+                <VBox.margin><Insets top="2" bottom="2"/></VBox.margin>
+            </Button>
+            <Button fx:id="btnReports" text="Rapoarte"
+                    onAction="#showReports" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-font-size: 13px; -fx-padding: 10 16; -fx-alignment: CENTER_LEFT; -fx-cursor: hand; -fx-background-radius: 6;">
+                <VBox.margin><Insets bottom="2"/></VBox.margin>
+            </Button>
+        </VBox>
+    </left>
+
+    <!-- Content Area -->
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-color: #f0f2f5; -fx-padding: 16;">
+        </StackPane>
+    </center>
+</BorderPane>

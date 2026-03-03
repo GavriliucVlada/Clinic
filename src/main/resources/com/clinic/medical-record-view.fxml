@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.clinic.controller.MedicalRecordController"
+      spacing="12" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16; -fx-effect: dropshadow(gaussian,rgba(0,0,0,0.08),8,0,0,2);">
+
+    <Label text="Fișe Medicale"
+           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Caută după pacient sau diagnostic..."
+                   prefWidth="300"
+                   style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-padding: 6 10;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Adaugă" onAction="#onAdd"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 7 14; -fx-background-radius: 5; -fx-cursor: hand;"/>
+        <Button text="Editează" onAction="#onEdit"
+                style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-padding: 7 14; -fx-background-radius: 5; -fx-cursor: hand;"/>
+        <Button text="Șterge" onAction="#onDelete"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-padding: 7 14; -fx-background-radius: 5; -fx-cursor: hand;"/>
+        <Button text="Actualizează" onAction="#onRefresh"
+                style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-padding: 7 14; -fx-background-radius: 5; -fx-cursor: hand;"/>
+    </HBox>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS" style="-fx-border-color: #ecf0f1;">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colPatient" text="Pacient" prefWidth="160"/>
+            <TableColumn fx:id="colDoctor" text="Medic" prefWidth="160"/>
+            <TableColumn fx:id="colDate" text="Data" prefWidth="110"/>
+            <TableColumn fx:id="colDiagnosis" text="Diagnostic" prefWidth="200"/>
+            <TableColumn fx:id="colTreatment" text="Tratament" prefWidth="200"/>
+        </columns>
+
+    </TableView>
+
+    <HBox>
+        <Label fx:id="statusLabel" text="Total: 0 fișe"
+               style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+    </HBox>
+</VBox>

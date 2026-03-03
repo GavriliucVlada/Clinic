@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.clinic.controller.StatisticsController"
+      spacing="14" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16; -fx-effect: dropshadow(gaussian,rgba(0,0,0,0.08),8,0,0,2);">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Statistici" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Actualizează" onAction="#onRefresh"
+                style="-fx-background-color: #8e44ad; -fx-text-fill: white; -fx-padding: 7 14; -fx-background-radius: 5; -fx-cursor: hand;"/>
+    </HBox>
+
+    <!-- Summary Cards -->
+    <HBox spacing="16">
+        <VBox style="-fx-background-color: #3498db; -fx-padding: 16; -fx-background-radius: 8;" prefWidth="160">
+            <Label text="Pacienți" style="-fx-text-fill: rgba(255,255,255,0.85); -fx-font-size: 12px;"/>
+            <Label fx:id="lblTotalPatients" text="0" style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+        </VBox>
+        <VBox style="-fx-background-color: #2ecc71; -fx-padding: 16; -fx-background-radius: 8;" prefWidth="160">
+            <Label text="Programări" style="-fx-text-fill: rgba(255,255,255,0.85); -fx-font-size: 12px;"/>
+            <Label fx:id="lblTotalAppointments" text="0" style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+        </VBox>
+        <VBox style="-fx-background-color: #e67e22; -fx-padding: 16; -fx-background-radius: 8;" prefWidth="200">
+            <Label text="Medie programări/pacient" style="-fx-text-fill: rgba(255,255,255,0.85); -fx-font-size: 12px;"/>
+            <Label fx:id="lblAvgAppointments" text="0.00" style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+        </VBox>
+        <VBox style="-fx-background-color: #9b59b6; -fx-padding: 16; -fx-background-radius: 8;" prefWidth="160">
+            <Label text="Fișe Medicale" style="-fx-text-fill: rgba(255,255,255,0.85); -fx-font-size: 12px;"/>
+            <Label fx:id="lblTotalRecords" text="0" style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Tables Row -->
+    <HBox spacing="14" VBox.vgrow="ALWAYS">
+
+        <!-- Top 5 Doctors -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="Top 5 Medici după programări"
+                   style="-fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #2c3e50;"/>
+            <TableView fx:id="tableTop5" VBox.vgrow="ALWAYS" style="-fx-border-color: #ecf0f1;">
+                <columns>
+                    <TableColumn fx:id="colDoctorName" text="Medic" prefWidth="160"/>
+                    <TableColumn fx:id="colSpecialization" text="Specializare" prefWidth="130"/>
+                    <TableColumn fx:id="colDoctorTotal" text="Total" prefWidth="70"/>
+                </columns>
+
+            </TableView>
+        </VBox>
+
+        <!-- Monthly appointments -->
+        <VBox spacing="8" prefWidth="200">
+            <Label text="Programări pe luni"
+                   style="-fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #2c3e50;"/>
+            <TableView fx:id="tableMonthly" VBox.vgrow="ALWAYS" style="-fx-border-color: #ecf0f1;">
+                <columns>
+                    <TableColumn fx:id="colMonth" text="Lună" prefWidth="100"/>
+                    <TableColumn fx:id="colMonthTotal" text="Total" prefWidth="70"/>
+                </columns>
+
+            </TableView>
+        </VBox>
+
+        <!-- Blood type groups -->
+        <VBox spacing="8" prefWidth="200">
+            <Label text="Pacienți pe grupe sanguine"
+                   style="-fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #2c3e50;"/>
+            <TableView fx:id="tableBloodType" VBox.vgrow="ALWAYS" style="-fx-border-color: #ecf0f1;">
+                <columns>
+                    <TableColumn fx:id="colBloodType" text="Grupă" prefWidth="90"/>
+                    <TableColumn fx:id="colBloodTypeTotal" text="Total" prefWidth="70"/>
+                </columns>
+
+            </TableView>
+        </VBox>
+
+    </HBox>
+</VBox>
